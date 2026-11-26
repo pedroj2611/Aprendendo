@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Web Moderna | C# Minimal API</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-background-glow"></div>
+
+  <main class="app-container">
+    <!-- Painel Principal da Calculadora -->
+    <section class="calculator-card" aria-label="Calculadora">
+      <header class="calculator-header">
+        <div class="window-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <div class="header-title">
+          <span class="badge">ASP.NET Core</span>
+          <h1>Calculadora</h1>
+        </div>
+      </header>
+
+      <!-- Visor -->
+      <div class="display-container">
+        <div class="display-expression" id="displayExpression" title="Expressão anterior">&nbsp;</div>
+        <div class="display-main" id="displayCurrent" title="Valor atual">0</div>
+        <div class="display-status" id="displayStatus"></div>
+      </div>
+
+      <!-- Teclado / Botões -->
+      <div class="keypad-grid" role="group" aria-label="Teclado numérico e operações">
+        <!-- Linha 1 -->
+        <button type="button" class="btn btn-fn" data-action="clear" data-key="Escape" title="Limpar (Esc)">C</button>
+        <button type="button" class="btn btn-fn" data-action="backspace" data-key="Backspace" title="Apagar último dígito (Backspace)">⌫</button>
+        <button type="button" class="btn btn-fn" data-action="operator" data-value="%" data-key="%" title="Módulo / Resto da divisão (%)">%</button>
+        <button type="button" class="btn btn-operator" data-action="operator" data-value="/" data-key="/" title="Dividir (/)">÷</button>
+
+        <!-- Linha 2 -->
+        <button type="button" class="btn btn-num" data-action="number" data-value="7" data-key="7">7</button>
+        <button type="button" class="btn btn-num" data-action="number" data-value="8" data-key="8">8</button>
+        <button type="button" class="btn btn-num" data-action="number" data-value="9" data-key="9">9</button>
+        <button type="button" class="btn btn-operator" data-action="operator" data-value="*" data-key="*" title="Multiplicar (*)">×</button>
+
+        <!-- Linha 3 -->
+        <button type="button" class="btn btn-num" data-action="number" data-value="4" data-key="4">4</button>
+        <button type="button" class="btn btn-num" data-action="number" data-value="5" data-key="5">5</button>
+        <button type="button" class="btn btn-num" data-action="number" data-value="6" data-key="6">6</button>
+        <button type="button" class="btn btn-operator" data-action="operator" data-value="-" data-key="-" title="Subtrair (-)">−</button>
+
+        <!-- Linha 4 -->
+        <button type="button" class="btn btn-num" data-action="number" data-value="1" data-key="1">1</button>
+        <button type="button" class="btn btn-num" data-action="number" data-value="2" data-key="2">2</button>
+        <button type="button" class="btn btn-num" data-action="number" data-value="3" data-key="3">3</button>
+        <button type="button" class="btn btn-operator" data-action="operator" data-value="+" data-key="+" title="Somar (+)">+</button>
+
+        <!-- Linha 5 -->
+        <button type="button" class="btn btn-fn" data-action="toggle-sign" title="Inverter sinal (±)">±</button>
+        <button type="button" class="btn btn-num" data-action="number" data-value="0" data-key="0">0</button>
+        <button type="button" class="btn btn-num" data-action="decimal" data-value="." data-key="." title="Separador decimal (.)">,</button>
+        <button type="button" class="btn btn-equals" data-action="calculate" data-key="Enter" title="Calcular (Enter ou =)">=</button>
+      </div>
+
+      <footer class="calculator-footer">
+        <span>Teclado físico habilitado</span>
+        <span class="keyboard-hint"><kbd>0-9</kbd> <kbd>+ - * / %</kbd> <kbd>Enter</kbd></span>
+      </footer>
+    </section>
+
+    <!-- Painel Lateral de Histórico -->
+    <aside class="history-card" aria-label="Histórico de Cálculos">
+      <header class="history-header">
+        <div class="history-title-group">
+          <svg class="history-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <h2>Histórico</h2>
+        </div>
+        <button type="button" class="btn-clear-history" id="btnClearHistory" title="Limpar todo o histórico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          <span>Limpar</span>
+        </button>
+      </header>
+
+      <div class="history-list-wrapper">
+        <ul class="history-list" id="historyList">
+          <!-- Itens do histórico inseridos dinamicamente via JS -->
+        </ul>
+        <div class="history-empty" id="historyEmpty">
+          <p>Nenhum cálculo recente</p>
+          <small>Seus cálculos serão salvos aqui automaticamente.</small>
+        </div>
+      </div>
+
+      <footer class="history-footer">
+        <small>💡 Dica: Clique em qualquer item para carregar o valor no visor.</small>
+      </footer>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
